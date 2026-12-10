@@ -1,6 +1,6 @@
 # InboxPulse Subject Line Grader
 
-Live: https://inboxpulse-subject-grader.pages.dev
+Live: https://freeemailsubjectgrader.com
 
 Owned by Daniel Vahab. Free, no sign-up, no paid APIs, no API keys. All scoring runs in the visitor's browser.
 

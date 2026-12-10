@@ -10,8 +10,8 @@ import datetime as dt, html, json, os, re, shutil, sys, time, urllib.parse, urll
 import xml.etree.ElementTree as ET
 
 SITE_NAME = "InboxPulse Subject Line Grader"
-SITE_URL = os.environ.get("SITE_URL", "https://inboxpulse-subject-grader.pages.dev").rstrip("/")
-UA = "InboxPulseSubjectGrader/1.0 (+https://inboxpulse-subject-grader.pages.dev)"
+SITE_URL = os.environ.get("SITE_URL", "https://freeemailsubjectgrader.com").rstrip("/")
+UA = "InboxPulseSubjectGrader/1.0 (+https://freeemailsubjectgrader.com)"
 NOW = dt.datetime.now(dt.timezone.utc)
 PER_GROUP = 12
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -246,6 +246,21 @@ def render(data):
                 href = "/" if key == "." else "/" + key + "/"
                 nav = nav.replace('href="' + href + '"', 'href="' + href + '"' + cur, 1)
                 s = s.replace(parts["nav"], nav)
+                tm = re.search(r"<title>(.*?)</title>", s, re.S)
+                dm = re.search(r'<meta name="description" content="([^"]*)"', s)
+                cm = re.search(r'<link rel="canonical" href="([^"]*)"', s)
+                if tm and dm and cm:
+                    extra = ""
+                    if 'property="og:title"' not in s:
+                        extra += (f'<meta property="og:type" content="website"><meta property="og:site_name" content="InboxPulse">'
+                                  f'<meta property="og:title" content="{tm.group(1)}"><meta property="og:description" content="{dm.group(1)}">'
+                                  f'<meta property="og:url" content="{cm.group(1)}">\n')
+                    if 'name="twitter:card"' not in s:
+                        og_t = re.search(r'property="og:title" content="([^"]*)"', s)
+                        og_d = re.search(r'property="og:description" content="([^"]*)"', s)
+                        extra += (f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{og_t.group(1) if og_t else tm.group(1)}">'
+                                  f'<meta name="twitter:description" content="{og_d.group(1) if og_d else dm.group(1)}">\n')
+                    s = s.replace(cm.group(0), cm.group(0) + "\n" + extra, 1)
                 s = s.replace("{{SITE_URL}}", SITE_URL).replace("{{UPDATED}}", esc(upd_txt))
                 open(fp, "w").write(s)
     n = sum(len(g["items"]) for g in data["groups"])

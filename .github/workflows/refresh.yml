@@ -15,7 +15,7 @@ permissions:
   actions: write
 concurrency: { group: refresh, cancel-in-progress: false }
 env:
-  SITE_URL: "https://inboxpulse-subject-grader.pages.dev"
+  SITE_URL: "https://freeemailsubjectgrader.com"
   GH_TOKEN: ${{ github.token }}
 jobs:
   build:
