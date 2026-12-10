@@ -1,0 +1,4 @@
+<footer class="site-foot"><div class="wrap cols">
+<div><strong>InboxPulse</strong> · Free subject line grader and inbox preview studio. Runs entirely in your browser; nothing you type is sent anywhere.<br>Trend hooks last refreshed {{UPDATED}} from public-domain and CC0 sources.</div>
+<ul><li><a href="/spam-trigger-words/">Spam trigger words</a></li><li><a href="/subject-line-formulas/">Subject line formulas</a></li><li><a href="/mobile-inbox-lengths/">Mobile inbox lengths</a></li><li><a href="/data-sources/">Data sources &amp; licenses</a></li></ul>
+</div></footer>

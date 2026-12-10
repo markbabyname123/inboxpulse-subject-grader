@@ -1,0 +1,46 @@
+# Rebuilds InboxPulse from free, commercial-use public data (writes dist/data/hooks.json) and publishes the built site
+# as the release asset "current/site.zip". The deploy to Cloudflare Pages runs from markbabyname123/civic-sites
+# (inboxpulse-deploy.yml), which holds the Cloudflare token, so this repo needs no secrets.
+# If most sources are down, the build fails and the live site keeps its last published hooks.
+name: Refresh hooks and publish
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours at :23 UTC
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: refresh, cancel-in-progress: false }
+env:
+  SITE_URL: "https://inboxpulse-subject-grader.pages.dev"
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Build site and hooks feed
+        run: python build.py
+      - name: Check the build
+        run: |
+          for f in dist/index.html dist/data/hooks.json dist/sitemap.xml dist/robots.txt dist/spam-trigger-words/index.html dist/subject-line-formulas/index.html dist/mobile-inbox-lengths/index.html dist/data-sources/index.html dist/app.js dist/grader.js; do test -s "$f" || { echo "missing $f"; exit 1; }; done
+          node --check dist/app.js && node --check dist/grader.js
+          python -c "import json;d=json.load(open('dist/data/hooks.json'));n=sum(len(g['items']) for g in d['groups']);print('hooks',n);assert n>=20"
+          ! grep -ril "beehiiv\|hacker-news\|reddit.com" dist
+      - name: Publish snapshot
+        run: |
+          (cd dist && zip -qr ../site.zip .)
+          gh release view current >/dev/null 2>&1 || gh release create current --title "Current built site" --notes "Built site, refreshed automatically. Deployed by civic-sites/inboxpulse-deploy.yml."
+          gh release upload current site.zip --clobber
+          date -u +%FT%TZ > built-at.txt && gh release upload current built-at.txt --clobber
+      - name: Keepalive (stop GitHub disabling this schedule after 60 idle days)
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/refresh.yml/enable" || true

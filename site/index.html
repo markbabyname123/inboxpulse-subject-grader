@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD}}
+<title>Email Subject Line Grader &amp; Preheader Preview Tool (Free) | InboxPulse</title>
+<meta name="description" content="Score your email subject line and preview text from 0 to 100, see how it looks in iPhone Mail, Gmail and Outlook, compare A/B variants, and rewrite fresh trend hooks into proven newsletter formulas.">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta property="og:type" content="website"><meta property="og:title" content="InboxPulse: free subject line grader and inbox preview studio"><meta property="og:description" content="Grade subject lines and preheaders, preview four inboxes, A/B compare, and rewrite live trend hooks."><meta property="og:url" content="{{SITE_URL}}/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"InboxPulse Subject Line Grader","url":"{{SITE_URL}}/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free email subject line and preheader grader with multi-client inbox previews, A/B comparison and a formula rewriter."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long should an email subject line be?","acceptedAnswer":{"@type":"Answer","text":"Aim for roughly 28 to 50 characters and four to nine words. Phones typically show 33 to 48 characters, so put the most important words first."}},
+{"@type":"Question","name":"What is preheader text?","acceptedAnswer":{"@type":"Answer","text":"Preheader or preview text is the short snippet shown after the subject line in the inbox. If you don't set one, the inbox shows the first text of your email body instead."}},
+{"@type":"Question","name":"Do spam trigger words really matter?","acceptedAnswer":{"@type":"Answer","text":"Modern filters weigh sender reputation and engagement most, but pushy phrases, all caps and repeated punctuation still add risk and lower reader trust. Plain, specific wording is safer."}},
+{"@type":"Question","name":"Is my subject line sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Scoring, previews and rewrites run entirely in your browser."}}]}</script>
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<div class="wrap hero">
+  <span class="eyebrow">Free · No sign-up · Runs in your browser</span>
+  <h1>Write subject lines people actually open.</h1>
+  <p class="lead">Grade your subject line and preview text out of 100, see exactly how it lands in four real inbox layouts, pit two versions against each other, and turn today's public news into ready-to-test newsletter subjects.</p>
+  <div class="chips"><span class="chip">8-factor score</span><span class="chip">iPhone · Gmail · Outlook previews</span><span class="chip">A/B comparator</span><span class="chip">6+ rewrite formulas</span><span class="chip">Fresh hooks every 6 hours</span></div>
+</div>
+
+<div class="wrap studio">
+    <section class="card" aria-labelledby="h-write">
+      <h2 id="h-write"><span class="num">1</span>Your email</h2>
+      <p class="sub">Everything updates as you type.</p>
+      <div class="field"><label for="sender">Sender name <span class="count" id="c-sender"></span></label><input type="text" id="sender" value="The Weekly Ledger" maxlength="60"></div>
+      <div class="field"><label for="subject">Subject line <span class="count" id="c-subject"></span></label><input type="text" id="subject" value="3 quiet shifts reshaping home sales this month" maxlength="200"></div>
+      <div class="field"><label for="preheader">Preheader (preview text) <span class="count" id="c-pre"></span></label><textarea id="preheader" rows="2" maxlength="250">Plus the contract clause most first-time buyers miss, explained in two minutes.</textarea>
+      <p class="hint">Merge tags such as <code>{{first_name}}</code>, <code>*|FNAME|*</code> or <code>{first_name}</code> are recognized.</p></div>
+      <div class="actions"><button class="btn btn-ghost btn-sm" id="to-a">Send to A/B slot A</button><button class="btn btn-ghost btn-sm" id="to-b">Send to slot B</button><button class="btn btn-ghost btn-sm" id="copy-subj">Copy subject</button></div>
+    </section>
+    <section class="card" aria-labelledby="h-score">
+      <h2 id="h-score"><span class="num">2</span>Score &amp; diagnostics</h2>
+      <div class="score-top" style="margin-top:12px">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><div class="center"><div><b id="score">0</b><span>out of 100</span></div></div></div>
+        <div><p class="verdict" id="verdict">–</p><p class="verdict-note" id="verdict-note"></p></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <ul class="diag" id="diag"></ul>
+    </section>
+</div>
+
+<section class="wrap" style="padding-top:22px">
+  <section class="card" aria-labelledby="h-prev">
+    <h2 id="h-prev"><span class="num">3</span>Inbox previews</h2>
+    <p class="sub">Approximate layouts. Highlighted text is what each client cuts off.</p>
+    <div class="clients" id="clients"></div>
+    <div class="frontload" id="frontload"></div>
+  </section>
+</section>
+
+<section class="wrap block" id="compare" aria-labelledby="h-cmp">
+  <h2 id="h-cmp">A/B subject line comparator</h2>
+  <p class="sub">Score two versions side by side and see which factors drive the difference before you spend a send on testing.</p>
+  <div class="card">
+    <div class="cmp-inputs">
+      <div class="variant"><h3><span class="tag a">A</span>Version A</h3><input type="text" id="ab-a" value="Your weekly market brief"><div class="cmp-score"><b id="ab-a-s">0</b><span id="ab-a-v"></span></div></div>
+      <div class="variant"><h3><span class="tag b">B</span>Version B</h3><input type="text" id="ab-b" value="3 numbers that moved home prices this week"><div class="cmp-score"><b id="ab-b-s">0</b><span id="ab-b-v"></span></div></div>
+    </div>
+    <p class="hint">Both versions are scored with the preheader from step 1.</p>
+    <div class="winner" id="ab-win"></div>
+    <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Factor</th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody id="ab-rows"></tbody></table></div>
+    <div id="ab-diff"></div>
+  </div>
+</section>
+
+<section class="wrap block" id="rewrite" aria-labelledby="h-rw">
+  <h2 id="h-rw">Trend hooks &amp; 1-click formula rewriter</h2>
+  <p class="sub">Pick a fresh public story or type any topic, and get subject lines in proven newsletter formats. Every hook comes from public-domain or CC0 data, so it is cleared for commercial newsletters. Always check the source before you hit send.</p>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin:0 0 10px">Fresh hooks</h3>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <ul class="hooks" id="hooks"><li>Loading fresh hooks…</li></ul>
+      <p class="feed-status" id="feed-status"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px">Formula rewriter</h3>
+      <div class="field"><label for="topic">Topic or headline</label><input type="text" id="topic" value="mortgage rates" maxlength="160"></div>
+      <div class="row-2">
+        <div class="field"><label for="audience">Audience (optional)</label><input type="text" id="audience" placeholder="e.g. small landlords" maxlength="40"></div>
+        <div class="field"><label for="count">Number to use</label><select id="count"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="gen">Rewrite into formulas</button>
+      <div class="formulas" id="formulas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-latest">
+  <h2 id="h-latest">This edition's hook ideas</h2>
+  <p class="sub">A snapshot of the feed, refreshed {{UPDATED}}.</p>
+  <div class="hook-cols">{{SEO_HOOKS}}</div>
+</section>
+
+<section class="wrap block faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions</h2>
+  <details><summary>How is the score calculated?</summary><p>Eight checks add up to 100: character length (15), word count (10), mobile visibility (15), spam and formatting (25), specificity (12), personalization (8), readability (10) and preheader quality (5). Each check explains its points in the diagnostics.</p></details>
+  <details><summary>How long should an email subject line be?</summary><p>Roughly 28 to 50 characters and four to nine words. Phones show about 33 to 48 characters, so lead with the words that matter. See <a href="/mobile-inbox-lengths/">inbox lengths by client</a>.</p></details>
+  <details><summary>What is preheader text?</summary><p>The preview snippet after the subject. Without one, inboxes show the first text in your email body, often a "view in browser" link.</p></details>
+  <details><summary>Do spam trigger words really matter?</summary><p>Sender reputation and engagement matter most, but pushy phrases, all caps and repeated punctuation still add risk and look untrustworthy. See the <a href="/spam-trigger-words/">categorized list</a>.</p></details>
+  <details><summary>Is my subject line sent to a server?</summary><p>No. Scoring, previews and rewrites run in your browser. The only network request loads the public hook feed.</p></details>
+</section>
+</main>
+{{FOOT}}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/grader.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

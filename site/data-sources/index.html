@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>{{HEAD}}
+<title>Data Sources &amp; Licenses | InboxPulse</title>
+<meta name="description" content="The free, commercial-use public sources behind InboxPulse trend hooks: Wikimedia pageviews, arXiv, the Federal Register, U.S. Treasury, CISA and CPSC.">
+<link rel="canonical" href="{{SITE_URL}}/data-sources/">
+</head><body>{{NAV}}<main id="main" class="wrap prose">
+<p class="crumbs"><a href="/">InboxPulse</a> › Data sources</p>
+<h1 style="font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0">Data sources &amp; licenses</h1>
+<p>The trend hooks refresh automatically every 6 hours. Last refresh: {{UPDATED}}. We use only sources that are free and allow commercial reuse, and we store titles, dates, short factual notes and links rather than republishing articles.</p>
+<table><thead><tr><th>Hook group</th><th>Source</th><th>License</th></tr></thead><tbody>
+<tr><td>Culture &amp; what's being read</td><td>Wikimedia pageviews API: most-viewed English Wikipedia articles</td><td>Pageview data is CC0 1.0. Only article names and view counts are shown.</td></tr>
+<tr><td>AI &amp; Tech research</td><td>arXiv API, newest papers in cs.AI, cs.LG and cs.CL</td><td>arXiv metadata is CC0 1.0. Titles link back to arXiv.</td></tr>
+<tr><td>Policy &amp; Regulation</td><td>Federal Register, significant documents</td><td>U.S. federal government work, public domain (17 U.S.C. 105)</td></tr>
+<tr><td>Business, Money &amp; Marketing</td><td>U.S. Treasury Fiscal Data (Debt to the Penny); Federal Register documents from Treasury, SEC, FTC and SBA</td><td>Public domain</td></tr>
+<tr><td>Security &amp; Consumer alerts</td><td>CISA Known Exploited Vulnerabilities catalog (linked to NIST NVD); U.S. CPSC recalls</td><td>CC0 1.0 / public domain</td></tr>
+</tbody></table>
+<h2>How refreshing works</h2>
+<p>A scheduled GitHub Actions job pulls each source, filters out routine notices and sensitive items, writes <a href="/data/hooks.json">data/hooks.json</a>, and deploys the site. Visitors load one static file from this site, so there are no third-party requests, CORS errors or rate limits. If a source is briefly down, that group keeps its last good list.</p>
+<p>All scoring rules, formulas and copy were written for this site. Government agencies and Wikimedia do not endorse InboxPulse.</p>
+</main>{{FOOT}}</body></html>
