@@ -248,7 +248,7 @@ def render(data):
                 s = s.replace(parts["nav"], nav)
                 tm = re.search(r"<title>(.*?)</title>", s, re.S)
                 dm = re.search(r'<meta name="description" content="([^"]*)"', s)
-                cm = re.search(r'<link rel="canonical" href="([^"]*)"', s)
+                cm = re.search(r'<link rel="canonical" href="([^"]*)"\s*/?>', s)
                 if tm and dm and cm:
                     extra = ""
                     if 'property="og:title"' not in s:
